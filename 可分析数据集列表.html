@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可分析数据集列表</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #2980b9;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e8f4f8;
+        }
+        .seq {
+            width: 60px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .filename {
+            width: 220px;
+            font-family: 'Courier New', monospace;
+            color: #e67e22;
+        }
+        .attack-type {
+            width: 180px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .description {
+            width: auto;
+            text-align: justify;
+        }
+        .category {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        .category-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .info-box {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-left: 4px solid #17a2b8;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .summary {
+            background-color: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>可分析数据集列表</h1>
+        
+        <div class="summary">
+            <strong>数据概况：</strong>本系统基于CSE-CIC-IDS2018数据集，包含14个网络流量数据文件，涵盖7大类网络攻击类型，为网络异常流量检测研究提供标准化的测试基准。
+        </div>
+
+        <h2>一、数据集列表</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="seq">序号</th>
+                    <th class="filename">数据集文件名</th>
+                    <th class="attack-type">攻击类型</th>
+                    <th class="description">说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="seq">1</td>
+                    <td class="filename">Bot.csv</td>
+                    <td class="attack-type">僵尸网络攻击</td>
+                    <td class="description">通过控制大量被感染主机（僵尸机）组成的网络发起的攻击，常用于发送垃圾邮件、DDoS攻击等恶意活动</td>
+                </tr>
+                <tr>
+                    <td class="seq">2</td>
+                    <td class="filename">Brute Force -Web.csv</td>
+                    <td class="attack-type">Web暴力破解攻击</td>
+                    <td class="description">针对Web应用程序的登录页面进行自动化的密码猜测攻击，通过遍历大量用户名和密码组合尝试获取未授权访问</td>
+                </tr>
+                <tr>
+                    <td class="seq">3</td>
+                    <td class="filename">Brute Force -XSS.csv</td>
+                    <td class="attack-type">跨站脚本攻击</td>
+                    <td class="description">通过在Web页面中注入恶意脚本代码，当用户浏览该页面时执行恶意脚本，从而窃取用户信息或执行未授权操作</td>
+                </tr>
+                <tr>
+                    <td class="seq">4</td>
+                    <td class="filename">DDOS attack-HOIC.csv</td>
+                    <td class="attack-type">HOIC DDoS攻击</td>
+                    <td class="description">使用High Orbit Ion Cannon（HOIC）工具发起的分布式拒绝服务攻击，通过向目标服务器发送大量HTTP请求使其资源耗尽</td>
+                </tr>
+                <tr>
+                    <td class="seq">5</td>
+                    <td class="filename">DDOS attack-LOIC-UDP.csv</td>
+                    <td class="attack-type">LOIC UDP DDoS攻击</td>
+                    <td class="description">使用Low Orbit Ion Cannon（LOIC）工具通过UDP协议发起的分布式拒绝服务攻击，利用UDP无连接特性发送大量数据包</td>
+                </tr>
+                <tr>
+                    <td class="seq">6</td>
+                    <td class="filename">DDoS attacks-LOIC-HTTP.csv</td>
+                    <td class="attack-type">LOIC HTTP DDoS攻击</td>
+                    <td class="description">使用LOIC工具通过HTTP协议发起的分布式拒绝服务攻击，向目标Web服务器发送大量HTTP请求导致服务不可用</td>
+                </tr>
+                <tr>
+                    <td class="seq">7</td>
+                    <td class="filename">DoS attacks-GoldenEye.csv</td>
+                    <td class="attack-type">GoldenEye DoS攻击</td>
+                    <td class="description">使用GoldenEye工具发起的拒绝服务攻击，通过发送大量畸形HTTP请求消耗服务器资源，导致正常用户无法访问</td>
+                </tr>
+                <tr>
+                    <td class="seq">8</td>
+                    <td class="filename">DoS attacks-Hulk.csv</td>
+                    <td class="attack-type">Hulk DoS攻击</td>
+                    <td class="description">使用Hulk工具发起的拒绝服务攻击，通过生成大量唯一的URL请求绕过缓存机制，直接攻击Web服务器</td>
+                </tr>
+                <tr>
+                    <td class="seq">9</td>
+                    <td class="filename">DoS attacks-SlowHTTPTest.csv</td>
+                    <td class="attack-type">SlowHTTPTest DoS攻击</td>
+                    <td class="description">使用SlowHTTPTest工具发起的慢速HTTP攻击，通过发送不完整的HTTP请求长时间占用服务器连接资源</td>
+                </tr>
+                <tr>
+                    <td class="seq">10</td>
+                    <td class="filename">DoS attacks-Slowloris.csv</td>
+                    <td class="attack-type">Slowloris DoS攻击</td>
+                    <td class="description">使用Slowloris工具发起的慢速攻击，通过发送部分HTTP请求并保持连接打开状态，消耗服务器的并发连接数</td>
+                </tr>
+                <tr>
+                    <td class="seq">11</td>
+                    <td class="filename">FTP-BruteForce.csv</td>
+                    <td class="attack-type">FTP暴力破解攻击</td>
+                    <td class="description">针对FTP（文件传输协议）服务进行自动化的密码猜测攻击，尝试通过遍历密码字典获取FTP账户访问权限</td>
+                </tr>
+                <tr>
+                    <td class="seq">12</td>
+                    <td class="filename">Infilteration.csv</td>
+                    <td class="attack-type">渗透攻击</td>
+                    <td class="description">通过网络漏洞扫描和利用技术，逐步渗透进入目标网络系统，获取敏感信息或控制权限的攻击行为</td>
+                </tr>
+                <tr>
+                    <td class="seq">13</td>
+                    <td class="filename">SQL Injection.csv</td>
+                    <td class="attack-type">SQL注入攻击</td>
+                    <td class="description">通过在Web应用程序的输入字段中注入恶意SQL语句，操纵后端数据库执行非授权的数据查询、修改或删除操作</td>
+                </tr>
+                <tr>
+                    <td class="seq">14</td>
+                    <td class="filename">SSH-Bruteforce.csv</td>
+                    <td class="attack-type">SSH暴力破解攻击</td>
+                    <td class="description">针对SSH（安全外壳协议）服务进行自动化的密码猜测攻击，尝试通过遍历密码组合获取远程服务器的登录权限</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>二、攻击类型分类</h2>
+        
+        <div class="category">
+            <div class="category-title">1. 暴力破解攻击（3个数据集）</div>
+            <p>针对各类服务的登录认证机制进行自动化的密码猜测攻击，包括Web、FTP、SSH等服务。</p>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">2. DDoS/DoS攻击（7个数据集）</div>
+            <p>通过消耗目标系统的网络带宽、计算资源或连接数，使合法用户无法正常访问服务。包括分布式拒绝服务攻击（DDoS）和拒绝服务攻击（DoS）。</p>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">3. Web应用攻击（2个数据集）</div>
+            <p>针对Web应用程序的漏洞进行攻击，包括跨站脚本攻击（XSS）和SQL注入攻击。</p>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">4. 其他攻击（2个数据集）</div>
+            <p>包括僵尸网络攻击和渗透攻击，涉及网络入侵和恶意控制。</p>
+        </div>
+
+        <h2>三、数据来源</h2>
+        <div class="info-box">
+            <strong>数据集来源：</strong>CSE-CIC-IDS2018<br>
+            <strong>发布机构：</strong>加拿大网络安全研究所（Canadian Institute for Cybersecurity, CIC）<br>
+            <strong>发布时间：</strong>2018年<br>
+            <strong>数据集特点：</strong>
+            <ul>
+                <li>包含14种常见网络攻击类型的流量数据</li>
+                <li>涵盖7大类攻击类别</li>
+                <li>提供丰富的网络流量特征字段</li>
+                <li>已标注正常流量和异常流量标签</li>
+                <li>适用于机器学习模型训练和评估</li>
+            </ul>
+        </div>
+
+        <h2>四、使用说明</h2>
+        <div class="note">
+            <strong>使用方式：</strong>
+            <ol>
+                <li><strong>本地数据集：</strong>上述14个CSV文件已包含在系统中，路径为<code>数据集/CSE-CIC-IDS2018/</code></li>
+                <li><strong>上传新数据集：</strong>可以通过系统界面的"上传新的数据集"功能上传其他CSV格式的网络流量数据文件</li>
+                <li><strong>文件大小限制：</strong>最大支持800MB的文件上传</li>
+                <li><strong>预处理要求：</strong>新上传的文件需要先运行<code>python offline_process.py</code>进行预处理后才能分析</li>
+            </ol>
+        </div>
+
+        <h2>五、数据特征说明</h2>
+        <div class="summary">
+            <strong>主要特征字段：</strong>
+            <ul>
+                <li><strong>网络层特征：</strong>源IP地址、目标IP地址、源端口、目标端口、协议类型</li>
+                <li><strong>流量统计特征：</strong>数据包数量、字节数、流量持续时间</li>
+                <li><strong>时间特征：</strong>流开始时间、流结束时间、流持续时间</li>
+                <li><strong>标签字段：</strong>流量类型标签（Benign/各类攻击类型）</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

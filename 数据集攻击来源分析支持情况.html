@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据集攻击来源分析支持情况</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', 'SimSun', sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #2980b9;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e8f4f8;
+        }
+        .seq {
+            width: 60px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .filename {
+            width: 250px;
+            font-family: 'Courier New', monospace;
+        }
+        .attack-type {
+            width: 180px;
+        }
+        .support-yes {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .support-no {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .available-fields {
+            width: auto;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .info-box {
+            background-color: #d1ecf1;
+            padding: 20px;
+            border-left: 4px solid #17a2b8;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success-box {
+            background-color: #d4edda;
+            padding: 20px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .field-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin: 2px;
+        }
+        .tag-port {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        .tag-protocol {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+        .tag-ip {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+        .tag-none {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        .summary-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 15px 30px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin: 10px;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>数据集攻击来源分析支持情况</h1>
+        
+        <div class="warning-box">
+            <strong>⚠️ 重要发现：</strong>经过对CSE-CIC-IDS2018数据集中所有14个数据集的分析，发现这些数据集<strong>均不包含源IP地址字段</strong>（Source IP / Src IP），因此<strong>无法直接进行攻击来源IP分析</strong>。
+        </div>
+
+        <div class="summary-stats">
+            <div class="stat-item">
+                <div class="stat-number">14</div>
+                <div class="stat-label">总数据集数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="color: #27ae60;">0</div>
+                <div class="stat-label">支持攻击来源IP分析</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="color: #e74c3c;">14</div>
+                <div class="stat-label">不支持攻击来源IP分析</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">14</div>
+                <div class="stat-label">支持端口分析</div>
+            </div>
+        </div>
+
+        <h2>一、数据集字段分析详情</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="seq">序号</th>
+                    <th class="filename">数据集文件名</th>
+                    <th class="attack-type">攻击类型</th>
+                    <th>攻击来源IP</th>
+                    <th>目标IP</th>
+                    <th class="available-fields">可用分析字段</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="seq">1</td>
+                    <td class="filename">Bot.csv</td>
+                    <td>僵尸网络攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">2</td>
+                    <td class="filename">Brute Force -Web.csv</td>
+                    <td>Web暴力破解攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">3</td>
+                    <td class="filename">Brute Force -XSS.csv</td>
+                    <td>跨站脚本攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">4</td>
+                    <td class="filename">DDOS attack-HOIC.csv</td>
+                    <td>HOIC DDoS攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">5</td>
+                    <td class="filename">DDOS attack-LOIC-UDP.csv</td>
+                    <td>LOIC UDP DDoS攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">6</td>
+                    <td class="filename">DDoS attacks-LOIC-HTTP.csv</td>
+                    <td>LOIC HTTP DDoS攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">7</td>
+                    <td class="filename">DoS attacks-GoldenEye.csv</td>
+                    <td>GoldenEye DoS攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">8</td>
+                    <td class="filename">DoS attacks-Hulk.csv</td>
+                    <td>Hulk DoS攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">9</td>
+                    <td class="filename">DoS attacks-SlowHTTPTest.csv</td>
+                    <td>SlowHTTPTest DoS攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">10</td>
+                    <td class="filename">DoS attacks-Slowloris.csv</td>
+                    <td>Slowloris DoS攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">11</td>
+                    <td class="filename">FTP-BruteForce.csv</td>
+                    <td>FTP暴力破解攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">12</td>
+                    <td class="filename">Infilteration.csv</td>
+                    <td>渗透攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">13</td>
+                    <td class="filename">SQL Injection.csv</td>
+                    <td>SQL注入攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="seq">14</td>
+                    <td class="filename">SSH-Bruteforce.csv</td>
+                    <td>SSH暴力破解攻击</td>
+                    <td class="support-no">❌ 不支持</td>
+                    <td class="support-no">❌ 无</td>
+                    <td class="available-fields">
+                        <span class="field-tag tag-port">Dst Port</span>
+                        <span class="field-tag tag-protocol">Protocol</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>二、数据集字段结构说明</h2>
+        
+        <div class="info-box">
+            <h3>CSE-CIC-IDS2018数据集字段特点</h3>
+            <p><strong>总列数：</strong>每个数据集包含79列特征字段</p>
+            <p><strong>字段类型：</strong>全部为流量统计特征，不包含原始网络层信息</p>
+            
+            <h4>可用字段：</h4>
+            <ul>
+                <li><span class="field-tag tag-port">Dst Port</span> - 目标端口，可用于分析攻击目标端口分布</li>
+                <li><span class="field-tag tag-protocol">Protocol</span> - 协议类型，可用于分析攻击使用的网络协议</li>
+            </ul>
+            
+            <h4>缺失字段：</h4>
+            <ul>
+                <li><span class="field-tag tag-none">Source IP / Src IP</span> - 源IP地址（攻击来源）</li>
+                <li><span class="field-tag tag-none">Destination IP / Dst IP</span> - 目标IP地址</li>
+                <li><span class="field-tag tag-none">Source Port / Src Port</span> - 源端口</li>
+            </ul>
+        </div>
+
+        <h2>三、可用分析维度</h2>
+        
+        <div class="success-box">
+            <h3>尽管缺少IP地址信息，系统仍可进行以下分析：</h3>
+            
+            <h4>✅ 1. 目标端口分析（Dst Port）</h4>
+            <ul>
+                <li>统计攻击最常针对的目标端口</li>
+                <li>识别受攻击的服务类型（如HTTP-80、HTTPS-443、FTP-21、SSH-22等）</li>
+                <li>分析不同攻击类型的端口偏好</li>
+            </ul>
+            
+            <h4>✅ 2. 协议分析（Protocol）</h4>
+            <ul>
+                <li>统计攻击使用的网络协议分布（TCP、UDP、ICMP等）</li>
+                <li>分析不同攻击类型的协议特征</li>
+                <li>识别异常协议使用情况</li>
+            </ul>
+            
+            <h4>✅ 3. 流量特征分析</h4>
+            <ul>
+                <li>基于79个流量统计特征进行异常检测</li>
+                <li>分析流量持续时间、数据包数量、字节数等</li>
+                <li>识别攻击流量的行为模式</li>
+            </ul>
+            
+            <h4>✅ 4. 攻击类型识别</h4>
+            <ul>
+                <li>基于机器学习模型识别14种攻击类型</li>
+                <li>提供攻击分类和统计信息</li>
+                <li>生成详细的攻击分析报告</li>
+            </ul>
+        </div>
+
+        <h2>四、系统当前实现</h2>
+        
+        <div class="info-box">
+            <h3>攻击来源分析模块当前逻辑</h3>
+            <p>系统在<code>offline_process.py</code>中实现了以下分析逻辑：</p>
+            
+            <pre style="background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto;"><code>def analyze_source_ip(data, predictions):
+    """分析攻击来源IP"""
+    abnormal_mask = predictions == 1
+    abnormal_data = data[abnormal_mask]
+    
+    if 'Source IP' in abnormal_data.columns:
+        source_ip_counts = abnormal_data['Source IP'].value_counts().head(10).to_dict()
+    else:
+        source_ip_counts = {}
+    
+    return source_ip_counts</code></pre>
+            
+            <p><strong>说明：</strong>由于数据集中不存在<code>Source IP</code>字段，该函数始终返回空字典，因此在界面中显示"无攻击来源IP信息"。</p>
+        </div>
+
+        <h2>五、改进建议</h2>
+        
+        <div class="warning-box">
+            <h3>针对当前数据集特点，建议进行以下优化：</h3>
+            
+            <h4>1. 修改攻击来源分析模块</h4>
+            <ul>
+                <li>将"攻击来源IP分析"改为"攻击目标端口分析"</li>
+                <li>重点展示<code>Dst Port</code>字段的统计结果</li>
+                <li>添加端口对应的服务类型说明（如80-HTTP、443-HTTPS等）</li>
+            </ul>
+            
+            <h4>2. 增强协议分析功能</h4>
+            <ul>
+                <li>添加<code>Protocol</code>字段的详细分析</li>
+                <li>显示协议分布饼图</li>
+                <li>分析不同攻击类型的协议偏好</li>
+            </ul>
+            
+            <h4>3. 添加数据集字段说明</h4>
+            <ul>
+                <li>在系统中添加说明，告知用户当前数据集不包含IP地址信息</li>
+                <li>说明系统基于流量统计特征进行分析</li>
+                <li>提供数据集字段的详细文档</li>
+            </ul>
+            
+            <h4>4. 支持自定义数据集</h4>
+            <ul>
+                <li>如果用户上传包含<code>Source IP</code>字段的自定义数据集，系统自动启用攻击来源IP分析</li>
+                <li>动态检测可用字段，灵活调整分析功能</li>
+            </ul>
+        </div>
+
+        <h2>六、结论</h2>
+        
+        <div class="success-box">
+            <p><strong>总结：</strong></p>
+            <ul>
+                <li>CSE-CIC-IDS2018数据集的14个文件<strong>均不包含源IP地址字段</strong>，因此无法进行传统的攻击来源IP溯源分析</li>
+                <li>数据集包含<strong>79个流量统计特征</strong>，适合基于机器学习的异常检测和攻击类型识别</li>
+                <li>系统可利用<code>Dst Port</code>和<code>Protocol</code>字段进行<strong>目标端口分析</strong>和<strong>协议分析</strong></li>
+                <li>建议修改攻击来源分析模块，将重点从"攻击来源IP"转向"攻击目标端口"，更符合当前数据集特点</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

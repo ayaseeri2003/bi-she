@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE-CIC-IDS2018数据集攻击分析报告</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        .intro {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .dataset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .dataset-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.2s;
+        }
+        .dataset-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .dataset-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .dataset-card p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .dataset-card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .dataset-card a:hover {
+            background-color: #2980b9;
+        }
+        .category-title {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 4px solid #e74c3c;
+            padding-left: 15px;
+        }
+        .stats-summary {
+            background-color: #e8f5e8;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ CSE-CIC-IDS2018数据集攻击分析报告</h1>
+        
+        <div class="intro">
+            <h2>📋 数据集概述</h2>
+            <p>CSE-CIC-IDS2018是由加拿大网络安全研究所(CIC)发布的网络入侵检测数据集，包含7大类、14种具体的网络攻击类型。该数据集基于真实的网络流量生成，涵盖了从应用层到网络层的多种攻击方式。</p>
+            <p>本报告包含每个数据集的详细分析，包括攻击类型说明、特征描述、检测方法、模型评估结果、流量统计信息和可视化图表。</p>
+        </div>
+        
+        <div class="stats-summary">
+            <h3>📊 处理统计</h3>
+            <ul>
+                <li>数据集总数: 14个</li>
+                <li>成功处理: 12个</li>
+                <li>生成模型: 12个</li>
+                <li>生成报告: 12份</li>
+            </ul>
+        </div>
+        
+        <h2 class="category-title">🤖 僵尸网络攻击</h2>
+        <div class="dataset-grid">
+            <div class="dataset-card">
+                <h3>僵尸网络 (Botnet)</h3>
+                <p>被恶意软件感染并被远程控制的计算机网络</p>
+                <a href="report_Bot.html">查看详细报告</a>
+            </div>
+        </div>
+        
+        <h2 class="category-title">🔐 暴力破解攻击</h2>
+        <div class="dataset-grid">
+            <div class="dataset-card">
+                <h3>Web暴力破解</h3>
+                <p>针对Web应用程序登录页面的暴力破解攻击</p>
+                <a href="report_Brute Force -Web.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>跨站脚本攻击 (XSS)</h3>
+                <p>向Web应用注入恶意脚本的攻击</p>
+                <a href="report_Brute Force -XSS.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>FTP暴力破解</h3>
+                <p>针对FTP服务器的暴力破解攻击</p>
+                <a href="report_FTP-BruteForce.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>SSH暴力破解</h3>
+                <p>针对SSH服务器的暴力破解攻击</p>
+                <a href="report_SSH-Bruteforce.html">查看详细报告</a>
+            </div>
+        </div>
+        
+        <h2 class="category-title">💥 DDoS攻击</h2>
+        <div class="dataset-grid">
+            <div class="dataset-card">
+                <h3>HOIC DDoS攻击</h3>
+                <p>使用High Orbit Ion Cannon工具的DDoS攻击</p>
+                <a href="report_DDOS attack-HOIC.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>LOIC UDP DDoS攻击</h3>
+                <p>使用Low Orbit Ion Cannon工具的UDP模式DDoS攻击</p>
+                <a href="report_DDOS attack-LOIC-UDP.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>LOIC HTTP DDoS攻击</h3>
+                <p>使用Low Orbit Ion Cannon工具的HTTP模式DDoS攻击</p>
+                <a href="report_DDoS attacks-LOIC-HTTP.html">查看详细报告</a>
+            </div>
+        </div>
+        
+        <h2 class="category-title">⚡ DoS攻击</h2>
+        <div class="dataset-grid">
+            <div class="dataset-card">
+                <h3>GoldenEye DoS攻击</h3>
+                <p>使用Keep-Alive连接的HTTP DoS攻击</p>
+                <a href="report_DoS attacks-GoldenEye.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>Hulk DoS攻击</h3>
+                <p>生成唯一HTTP请求绕过缓存的DoS攻击</p>
+                <a href="report_DoS attacks-Hulk.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>SlowHTTPTest DoS攻击</h3>
+                <p>缓慢发送HTTP请求的DoS攻击</p>
+                <a href="report_DoS attacks-SlowHTTPTest.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>Slowloris DoS攻击</h3>
+                <p>保持半开连接消耗服务器资源的DoS攻击</p>
+                <a href="report_DoS attacks-Slowloris.html">查看详细报告</a>
+            </div>
+        </div>
+        
+        <h2 class="category-title">🔓 其他攻击</h2>
+        <div class="dataset-grid">
+            <div class="dataset-card">
+                <h3>渗透攻击 (Infiltration)</h3>
+                <p>逐步侵入目标网络的攻击过程</p>
+                <a href="report_Infilteration.html">查看详细报告</a>
+            </div>
+            <div class="dataset-card">
+                <h3>SQL注入攻击</h3>
+                <p>向数据库查询注入恶意SQL代码的攻击</p>
+                <a href="report_SQL Injection.html">查看详细报告</a>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center; color: #7f8c8d; font-size: 14px;">
+            <p>报告生成时间: 2026-03-05 00:10:57</p>
+            <p>网络流量异常检测系统</p>
+        </div>
+    </div>
+</body>
+</html>

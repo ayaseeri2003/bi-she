@@ -1,0 +1,9 @@
+Êý¾Ý¼¯/
+processed_data/
+results/
+data/
+*.csv
+*.pkl
+__pycache__/
+*.pyc
+.DS_Store

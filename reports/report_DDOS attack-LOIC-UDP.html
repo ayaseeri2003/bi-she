@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOIC UDP DDoS攻击 (Low Orbit Ion Cannon) - 详细分析报告</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+        }
+        .info-box {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .feature-list, .method-list {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .feature-list li, .method-list li {
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+        .stats-box {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .error-box {
+            background-color: #f8d7da;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        .chart-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .chart-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ LOIC UDP DDoS攻击 (Low Orbit Ion Cannon) - 详细分析报告</h1>
+        
+        <div class="info-box">
+            <strong>数据集文件:</strong> DDOS attack-LOIC-UDP.csv<br>
+            <strong>生成时间:</strong> 2026-03-05 00:10:57
+        </div>
+        
+        <h2>📋 攻击概述</h2>
+        <p>LOIC是一种开源的网络压力测试工具，常被用于发起DDoS攻击。UDP模式通过向目标发送大量UDP数据包，消耗目标网络的带宽和处理能力，导致正常服务无法响应。</p>
+        
+        <h2>🎯 攻击特征</h2>
+        <div class="feature-list">
+            <ul>
+                <li>大量UDP数据包</li>
+                <li>目标端口随机或固定</li>
+                <li>数据包大小异常</li>
+                <li>无连接的通信模式</li>
+                <li>源IP可能伪造</li>
+            </ul>
+        </div>
+        
+        <h2>🔍 检测方法</h2>
+        <div class="method-list">
+            <ul>
+                <li>监控UDP流量异常</li>
+                <li>分析数据包大小分布</li>
+                <li>检测端口扫描行为</li>
+                <li>识别流量洪峰</li>
+            </ul>
+        </div>
+        
+        <h2>📊 模型评估结果</h2>
+
+        <div class="stats-box">
+            <pre>模型: 二分类模型_DDOS attack-LOIC-UDP
+数据集: DDOS attack-LOIC-UDP
+训练集大小: (3083, 78)
+测试集大小: (771, 78)
+
+模型评估结果:
+  accuracy: 1.0000
+  precision: 0.0000
+  recall: 0.0000
+  f1_score: 0.0000
+  auc_roc: nan
+</pre>
+        </div>
+
+        <h2>📈 流量统计信息</h2>
+
+        <div class="warning-box">
+            流量统计信息暂不可用
+        </div>
+
+        <h2>🔎 攻击来源分析</h2>
+
+        <div class="warning-box">
+            攻击来源分析报告暂不可用
+        </div>
+
+        <h2>📊 可视化图表</h2>
+
+        <div class="warning-box">
+            可视化图表暂不可用
+        </div>
+
+        <h2>📋 预测结果样本</h2>
+
+        <div class="warning-box">
+            预测结果样本暂不可用
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="index.html" class="back-link">← 返回报告首页</a>
+        </div>
+    </div>
+</body>
+</html>
